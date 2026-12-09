@@ -7,7 +7,7 @@ export function NotFoundPage() {
   usePageMeta(`Page not found — ${site.fullName}`, 'This page does not exist.')
 
   return (
-    <section className="section notfound" data-theme="paper" aria-labelledby="notfound-title">
+    <section className="section notfound" data-surface="base" aria-labelledby="notfound-title">
       <div className="wrap">
         <p className="label">404 — not in the roll</p>
         <MaskedHeading

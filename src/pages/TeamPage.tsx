@@ -54,7 +54,7 @@ export function TeamPage() {
   return (
     <>
       {/* ---------------- 1. Opening ---------------- */}
-      <section className="team-open" data-theme="paper" aria-labelledby="team-title">
+      <section className="team-open" data-surface="base" aria-labelledby="team-title">
         <div className="wrap">
           <div className="team-open__stage" ref={stageRef}>
             <div className="team-open__head">
@@ -108,10 +108,11 @@ export function TeamPage() {
 
       {team.length === 0 ? (
         /* ---------------- Empty state ---------------- */
-        <section className="section team-empty" data-theme="paper">
+        <section className="section team-empty" data-surface="base">
           <div className="wrap team-empty__inner">
             <p className="pending">{strings.teamPending}</p>
             <p className="team-empty__body">{strings.teamPendingLong}</p>
+            <Link className="link" to="/event">Explore the event</Link>
             <Link className="btn" to="/register">
               Register now
               <span className="btn__arrow" aria-hidden="true">
@@ -124,7 +125,7 @@ export function TeamPage() {
         <>
           {/* ---------------- 2. Leadership ---------------- */}
           {leaders.length > 0 ? (
-            <section className="section team-block" data-theme="paper" aria-labelledby="leaders-title">
+            <section className="section team-block" data-surface="base" aria-labelledby="leaders-title">
               <div className="wrap">
                 <p className="label">Leadership</p>
                 <h2 className="sr-only" id="leaders-title">
@@ -146,7 +147,7 @@ export function TeamPage() {
 
           {/* ---------------- 3. Committee ---------------- */}
           {committee.length > 0 ? (
-            <section className="section team-block team-committee" data-theme="paper" aria-labelledby="committee-title">
+            <section className="section team-block team-committee" data-surface="base" aria-labelledby="committee-title">
               <div className="wrap">
                 <p className="label">Organising committee</p>
                 <h2 className="sr-only" id="committee-title">
@@ -166,7 +167,7 @@ export function TeamPage() {
           ) : null}
 
           {/* ---------------- 5. The collective ---------------- */}
-          <section className="section team-collective" data-theme="forest">
+          <section className="section team-collective" data-surface="feature">
             <div className="wrap">
               <MaskedHeading
                 as="h2"
@@ -182,7 +183,7 @@ export function TeamPage() {
       )}
 
       {/* ---------------- 6. Closing ---------------- */}
-      <section className="section team-close" data-theme="paper">
+      <section className="section team-close" data-surface="base">
         <div className="wrap team-close__inner">
           <p className="team-close__line">
             The programme, the practical details and the registration route are one page each.

@@ -86,6 +86,7 @@ function ProgrammeBlock({ block }: { block: Block }) {
     <article
       className={`block${isOgx ? ' block--ogx' : ''}`}
       id={block.id}
+      tabIndex={-1}
       ref={ref}
       aria-labelledby={`${block.id}-title`}
     >
@@ -132,7 +133,7 @@ export function EventPage() {
   return (
     <>
       {/* ---------------- 1. Opening ---------------- */}
-      <section className="event-open" data-theme="forest" aria-labelledby="event-title">
+      <section className="event-open" data-surface="feature" aria-labelledby="event-title">
         <div className="wrap">
           <div className="event-open__top">
             <MaskedHeading
@@ -177,7 +178,7 @@ export function EventPage() {
       </section>
 
       {/* ---------------- 2. Overview ---------------- */}
-      <section className="section section--tight event-overview" data-theme="paper" aria-labelledby="overview-title">
+      <section className="section section--tight event-overview" data-surface="base" aria-labelledby="overview-title">
         <div className="wrap">
           <p className="label">Overview</p>
           <h2 className="display display--section" id="overview-title">
@@ -192,7 +193,7 @@ export function EventPage() {
       </section>
 
       {/* ---------------- 3. Programme experiences ---------------- */}
-      <section className="section programme" data-theme="paper" aria-labelledby="programme-title">
+      <section className="section programme" data-surface="base" aria-labelledby="programme-title">
         <div className="wrap">
           <div className="programme__head">
             <p className="label">Programme</p>
@@ -216,6 +217,7 @@ export function EventPage() {
               <article
                 className="block block--recognition"
                 id={recognition.id}
+                tabIndex={-1}
                 aria-labelledby={`${recognition.id}-title`}
               >
                 <Recognition />
@@ -227,7 +229,7 @@ export function EventPage() {
 
       {/* ---------------- 4. LeaCon 1.0 archive ---------------- */}
       {hasArchive ? (
-        <section className="section archive" data-theme="forest" id="archive" aria-labelledby="archive-title">
+        <section className="section archive" data-surface="feature" id="archive" aria-labelledby="archive-title">
           <div className="wrap">
             <div className="archive__head">
               <div>
@@ -251,7 +253,7 @@ export function EventPage() {
 
       {/* ---------------- 5. Partners ---------------- */}
       {partners.length > 0 ? (
-        <section className="section section--tight partners-section" data-theme="paper" aria-labelledby="partners-title">
+        <section className="section section--tight partners-section" data-surface="base" aria-labelledby="partners-title">
           <div className="wrap">
             <p className="label" id="partners-title">
               Supported by
@@ -262,7 +264,7 @@ export function EventPage() {
       ) : null}
 
       {/* ---------------- 6. Practical information ---------------- */}
-      <section className="section section--tight practical" data-theme="paper" aria-labelledby="practical-title">
+      <section className="section section--tight practical" data-surface="base" aria-labelledby="practical-title">
         <div className="wrap grid">
           <div className="practical__intro">
             <p className="label">Practical information</p>
@@ -280,7 +282,7 @@ export function EventPage() {
       </section>
 
       {/* ---------------- 7. Registration CTA ---------------- */}
-      <section className="section event-cta" data-theme="forest" aria-labelledby="event-cta-title">
+      <section className="section event-cta" data-surface="feature" aria-labelledby="event-cta-title">
         <div className="wrap">
           <MaskedHeading
             as="h2"
@@ -288,7 +290,7 @@ export function EventPage() {
             className="display display--page event-cta__title"
             when="view"
             lines={[
-              <>Register for <AccentBlock side="right" /> at</>,
+              <>Register for <AccentBlock side="right" /></>,
               <>{site.fullName}.</>,
             ]}
           />

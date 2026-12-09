@@ -75,9 +75,9 @@ export type NavItem = { label: string; to: string }
 /** The five pages. There is no shop, no cart and no product data. */
 export const navItems: NavItem[] = [
   { label: 'Home', to: '/' },
-  { label: 'About Us', to: '/about' },
-  { label: 'Team', to: '/team' },
+  { label: 'About', to: '/about' },
   { label: 'Event', to: '/event' },
+  { label: 'Team', to: '/team' },
 ]
 
 export const registerItem: NavItem = { label: 'Register Now', to: '/register' }

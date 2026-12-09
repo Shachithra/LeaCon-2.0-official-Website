@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
 import type { GalleryFrame } from '../data/gallery'
 
 /**
@@ -21,6 +21,7 @@ type Props = {
 export function Frame({ frame, index, total, onOpen, className, eager = false }: Props) {
   const imageRef = useRef<HTMLImageElement | null>(null)
 
+  const [failed, setFailed] = useState(false)
   const number = String(index + 1).padStart(2, '0')
   const of = String(total).padStart(2, '0')
 
@@ -29,7 +30,7 @@ export function Frame({ frame, index, total, onOpen, className, eager = false }:
       className={`frame${className ? ` ${className}` : ''}`}
       style={{ aspectRatio: `${frame.width} / ${frame.height}` }}
     >
-      <button
+      <button disabled={failed}
         type="button"
         className="frame__hit"
         onClick={() => {
@@ -38,7 +39,7 @@ export function Frame({ frame, index, total, onOpen, className, eager = false }:
         aria-label={`Open frame ${number} of ${of} — ${frame.alt}`}
       >
         <span className="frame__media">
-          <img
+          {failed ? <span role="status">Photograph unavailable.</span> : <img onError={() => setFailed(true)}
             ref={imageRef}
             className="frame__img"
             src={frame.src}
@@ -48,7 +49,7 @@ export function Frame({ frame, index, total, onOpen, className, eager = false }:
             loading={eager ? 'eager' : 'lazy'}
             decoding="async"
             style={frame.objectPosition ? { objectPosition: frame.objectPosition } : undefined}
-          />
+          />}
           <span className="frame__tab" aria-hidden="true">
             Frame
           </span>

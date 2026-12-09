@@ -1,6 +1,8 @@
+import { useRef } from 'react'
+import { ThemeSelect } from './Appearance'
 import { Link } from 'react-router-dom'
 import { navItems, registerItem, site, siteConfig } from '../config/site'
-import { useMotion } from '../motion/MotionProvider'
+import { gsap, useMotion, useMotionEffect } from '../motion/MotionProvider'
 import { ClockText, CopyEmail } from './Details'
 
 /**
@@ -13,14 +15,17 @@ import { ClockText, CopyEmail } from './Details'
  */
 export function SiteFooter() {
   const { paused, toggle } = useMotion()
+  const logo = useRef<HTMLImageElement>(null)
+  useMotionEffect(() => {
+    if (logo.current) gsap.from(logo.current, {y:20, duration:.65, ease:'power3.out',
+      scrollTrigger:{trigger:logo.current, start:'top bottom', once:true}})
+  }, [], logo)
   const year = new Date().getFullYear()
 
   return (
-    <footer className="site-footer" data-theme="forest">
+    <footer className="site-footer" data-surface="feature">
       <div className="wrap">
-        <span className="site-footer__mark display" aria-hidden="true">
-          {site.fullName}
-        </span>
+        <img ref={logo} className="footer-logo" src="/images/brand/leacon-ii-white.webp" width="1440" height="231" alt="LeaCon II" />
 
         <div className="site-footer__grid">
           <nav aria-label="Footer" className="site-footer__col">
@@ -67,7 +72,7 @@ export function SiteFooter() {
           </div>
 
           <div className="site-footer__col">
-            <h2 className="label label--paper">Motion</h2>
+            <ThemeSelect />
             <button type="button" className="motion-toggle" onClick={toggle}>
               <span aria-hidden="true">[ {paused ? 'Play motion' : 'Pause motion'} ]</span>
               <span className="sr-only">

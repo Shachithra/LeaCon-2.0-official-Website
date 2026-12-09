@@ -427,7 +427,7 @@
   max-width: 56ch;
 }
 
-[data-theme="forest"] .event-note {
+[data-surface="feature"] .event-note {
   color: var(--on-forest-dim);
 }
 
@@ -804,8 +804,8 @@
   max-width: 40ch;
 }
 
-[data-theme="forest"] .register-cta__hint,
-[data-theme="forest"] .register-cta__pending {
+[data-surface="feature"] .register-cta__hint,
+[data-surface="feature"] .register-cta__pending {
   color: var(--on-forest-dim);
 }
 

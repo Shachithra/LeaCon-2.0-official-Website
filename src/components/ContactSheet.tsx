@@ -47,7 +47,7 @@ export function ContactSheet({ items }: Props) {
         <div
           className={`sheet__cell${index === 0 ? ' sheet__cell--lead' : ''}`}
           key={frame.id}
-          style={{ gridColumn: index === 0 ? undefined : `span ${SPANS[index % SPANS.length]} / span 12` }}
+          style={{ gridColumn: index === 0 ? undefined : `span ${SPANS[index % SPANS.length]} ` }}
         >
           <Frame
             frame={frame}

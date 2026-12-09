@@ -32,7 +32,7 @@ body {
   font-weight: 500;
   font-size: var(--fs-body);
   line-height: 1.65;
-  overflow-x: hidden;
+
   -webkit-font-smoothing: antialiased;
 }
 
@@ -86,7 +86,7 @@ ol {
   outline-offset: 3px;
 }
 
-[data-theme="forest"] :focus-visible,
+[data-surface="feature"] :focus-visible,
 .site-footer :focus-visible,
 .menu-overlay :focus-visible {
   outline-color: var(--paper);
@@ -121,18 +121,18 @@ ol {
   padding-block: clamp(56px, 6vw, 112px);
 }
 
-[data-theme="paper"] {
+[data-surface="base"] {
   background: var(--paper);
   color: var(--ink);
 }
 
-[data-theme="forest"] {
+[data-surface="feature"] {
   background: var(--forest);
   color: var(--on-forest);
 }
 
-[data-theme="forest"] .label,
-[data-theme="forest"] .muted {
+[data-surface="feature"] .label,
+[data-surface="feature"] .muted {
   color: var(--on-forest-dim);
 }
 
@@ -395,7 +395,7 @@ ol {
   border: var(--border) solid var(--line);
 }
 
-[data-theme="forest"] .plate {
+[data-surface="feature"] .plate {
   background: var(--plate-forest);
   border-color: var(--line-on-forest);
   color: var(--on-forest-dim);
@@ -421,7 +421,7 @@ ol {
   margin: 0;
 }
 
-[data-theme="forest"] .rule {
+[data-surface="feature"] .rule {
   background: var(--line-on-forest);
 }
 
@@ -457,7 +457,7 @@ ol {
   stroke-linecap: round;
 }
 
-[data-theme="forest"] .hand {
+[data-surface="feature"] .hand {
   color: var(--on-forest);
 }
 
@@ -478,7 +478,7 @@ ol {
   vertical-align: -0.02em;
 }
 
-[data-theme="forest"] .accent-block {
+[data-surface="feature"] .accent-block {
   background: var(--paper);
 }
 
@@ -492,6 +492,6 @@ ol {
   color: var(--grey);
 }
 
-[data-theme="forest"] .pending {
+[data-surface="feature"] .pending {
   color: var(--on-forest-dim);
 }

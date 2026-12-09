@@ -1,3 +1,4 @@
+import { ThemeSelect } from './Appearance'
 import { useEffect, useRef, type RefObject } from 'react'
 import { Link, NavLink } from 'react-router-dom'
 import { gsap, useMotion } from '../motion/MotionProvider'
@@ -21,7 +22,7 @@ type Props = {
 
 export function MenuOverlay({ open, onClose }: Props) {
   const dialogRef = useRef<HTMLDialogElement | null>(null)
-  const { enabled } = useMotion()
+  const { enabled, paused, toggle } = useMotion()
   const closing = useRef(false)
 
   useEffect(() => {
@@ -52,7 +53,7 @@ export function MenuOverlay({ open, onClose }: Props) {
     }
     gsap.to(dialog, {
       clipPath: 'inset(0 0 100% 0)',
-      duration: 0.4,
+      duration: 0.32,
       ease: 'power4.inOut',
       onComplete: onClose,
     })
@@ -103,8 +104,8 @@ export function MenuOverlay({ open, onClose }: Props) {
       <div className="menu-overlay__inner">
         <div className="menu-overlay__top">
           <span className="wordmark wordmark--invert" aria-hidden="true">
-            <span className="wordmark__name">{site.wordmark}</span>
-            <span className="wordmark__ed">{site.edition}</span>
+            <span className="brand-mark" />
+
           </span>
           <button
             type="button"
@@ -120,7 +121,7 @@ export function MenuOverlay({ open, onClose }: Props) {
         <div className="menu-overlay__body">
           <nav aria-label="Menu" className="menu-overlay__nav">
             <ul className="menu-overlay__list" role="list">
-              {navItems.map((item) => (
+              {navItems.map((item, i) => (
                 <li className="menu-overlay__item" key={item.to}>
                   <NavLink
                     to={item.to}
@@ -128,9 +129,9 @@ export function MenuOverlay({ open, onClose }: Props) {
                     className={({ isActive }) =>
                       `menu-overlay__link${isActive ? ' is-active' : ''}`
                     }
-                    onClick={requestClose}
+                    onClick={() => { if (item.to === window.location.pathname) requestClose() }}
                   >
-                    <span className="mask">
+                    <span className="menu-index" aria-hidden="true">0{i + 1}</span><span className="mask">
                       <span className="mask__inner">{item.label}</span>
                     </span>
                   </NavLink>
@@ -146,11 +147,11 @@ export function MenuOverlay({ open, onClose }: Props) {
         </div>
 
         <div className="menu-overlay__foot">
-          <Link to={registerItem.to} className="btn btn--paper btn--block" onClick={requestClose}>
+          <Link to={registerItem.to} className="btn btn--paper btn--block" onClick={() => { if (registerItem.to === window.location.pathname) requestClose() }}>
             {registerItem.label}
           </Link>
           <div className="menu-overlay__meta">
-            <ClockText />
+            <ThemeSelect /><button className="motion-toggle" onClick={toggle}>{paused ? "Play motion" : "Pause motion"}</button><ClockText />
             <CopyEmail />
           </div>
         </div>

@@ -4,16 +4,19 @@ import { usePageMeta } from '../hooks/usePageMeta'
 import { EntrySequence } from '../components/EntrySequence'
 import { MaskedHeading } from '../components/MaskedHeading'
 import { AccentBlock } from '../components/AccentBlock'
-import { FrameStrip } from '../components/FrameStrip'
+import { MemoryWall } from '../components/MemoryWall'
+import { team } from '../data/team'
 import { HandNote } from '../components/HandNote'
 import { ClockText } from '../components/Details'
 import { PartnerList } from '../components/Content'
 import { gsap, useMotionEffect } from '../motion/MotionProvider'
 import { hasEntered, onEnter } from '../motion/entry'
-import { assets, site } from '../config/site'
+import { assets, site, siteConfig } from '../config/site'
 import { leaconOneGallery } from '../data/gallery'
 import { partners } from '../data/partners'
 import { notes } from '../data/notes'
+import { EditionPrint } from '../components/EditionPrint'
+import { KineticPurpose, ExperienceReel } from '../components/ProgrammeScenes'
 import { strings } from '../data/strings'
 
 /**
@@ -26,38 +29,7 @@ import { strings } from '../data/strings'
  * filler, no stock.
  */
 
-const heroLines = ['Leadership,', 'in real', 'life.']
-
-const items = [
-  {
-    id: 'leadership-sessions',
-    index: '01',
-    kind: 'Sessions',
-    title: 'Leadership sessions',
-    body: 'Delegates work through the decisions leadership asks for — with a team they are still getting to know.',
-  },
-  {
-    id: 'outbound-training',
-    index: '02',
-    kind: 'Outbound',
-    title: 'Outbound training',
-    body: 'The group leaves the hall for tasks that change while you are solving them.',
-  },
-  {
-    id: 'ogx',
-    index: '03',
-    kind: 'Exchange',
-    title: 'oGX',
-    body: 'What global exchange is, what it asks of you, and whether it is a path you want.',
-  },
-  {
-    id: 'delegate-engagement',
-    index: '04',
-    kind: 'Delegates',
-    title: 'Delegate engagement',
-    body: 'Delegates shape the room instead of watching it from the back.',
-  },
-]
+const heroLines = ['Leadership, ', 'in real ', <em>life.</em>]
 
 export function HomePage() {
   usePageMeta(
@@ -65,12 +37,14 @@ export function HomePage() {
     `${site.fullName}: leadership sessions, outbound training, global exchange exploration and delegate recognition for the delegates who take part.`,
   )
 
-  const heroSrc = assets.hero.src
   const hasArchive = leaconOneGallery.length > 0
 
   /* The hero plays when the entry sequence hands over (M2). */
   const [entered, setEntered] = useState(hasEntered())
-  useEffect(() => onEnter(() => setEntered(true)), [])
+  useEffect(() => {
+    if (hasEntered()) setEntered(true)
+    return onEnter(() => setEntered(true))
+  }, [])
 
   const heroRef = useRef<HTMLDivElement | null>(null)
   const closingRef = useRef<HTMLDivElement | null>(null)
@@ -81,21 +55,26 @@ export function HomePage() {
       if (!entered) return
       const root = heroRef.current
       if (!root) return
-      const timeline = gsap.timeline({ delay: 0.7 })
+      const timeline = gsap.timeline()
+      timeline.from('.print-sheet', { y: 26, rotate: 0, duration: .85, ease: 'power3.out' }, 0)
       timeline.from(root.querySelectorAll('.hero__support > *'), {
         autoAlpha: 0,
         y: 12,
         duration: 0.5,
         stagger: 0.08,
         ease: 'power3.out',
-      })
+      }, .25)
       timeline.from(
         root.querySelectorAll('.hero__edition, .hero__meta > *'),
         { autoAlpha: 0, duration: 0.4, ease: 'none' },
         0.3,
       )
-      const note = root.querySelector('.hero__note')
-      if (note) timeline.from(note, { autoAlpha: 0, duration: 0.3 }, 0.3)
+      const media = gsap.matchMedia()
+      media.add('(min-width: 1024px)', () => {
+        gsap.to(root.querySelector('.edition-print'), { y: 35, ease: 'none',
+          scrollTrigger: {trigger: root, start: 'top top', end: '65% top', scrub: .4} })
+      })
+      return () => media.revert()
     },
     [entered],
     heroRef,
@@ -123,91 +102,35 @@ export function HomePage() {
   return (
     <>
       {/* ---------------- 1. Hero ---------------- */}
-      <section className="hero" data-theme="paper" ref={heroRef}>
+      <section className="hero" data-surface="base" ref={heroRef}>
         <EntrySequence />
 
         <div className="wrap">
           <div className="hero__inner">
             <div className="hero__copy">
-              <p className="label hero__edition">{site.editionTag}</p>
-
-              <MaskedHeading
-                as="h1"
-                id="home-title"
-                className="display display--hero hero__title"
-                when={entered ? 'now' : 'hold'}
-                lines={heroLines}
-              />
-
+              <p className="hero__edition folio"><span className="edition-chip">{site.editionTag}</span><span>AIESEC in Saegis</span></p>
+              <MaskedHeading as="h1" id="home-title" className="display hero__title" when={entered ? 'now' : 'hold'} lines={heroLines} />
               <div className="hero__support">
-                <p className="lede">
-                  LeaCon 2.0 brings delegates together for leadership sessions, practical OBT
-                  activities, and opportunities to explore Global Exchange.
-                </p>
+                <p className="lede">{site.tagline} Leadership sessions, outbound training and global exchange exploration with LeaCon 2.0.</p>
                 <div className="hero__actions">
-                  <Link className="btn" to="/register">
-                    Register now
-                    <span className="btn__arrow" aria-hidden="true">
-                      →
-                    </span>
-                  </Link>
-                  <Link className="link link--static" to="/event">
-                    See the event
-                  </Link>
+                  <Link className="btn" to="/register">{siteConfig.registrationUrl ? 'Register now' : 'Registration details'} <span className="btn__arrow" aria-hidden="true">&#8599;</span></Link>
+                  <Link className="link link--static" to="/event">Explore the event</Link>
                 </div>
-              </div>
-
-              <div className="hero__meta">
-                <ClockText />
-                <span className="hero__scroll" aria-hidden="true">
-                  Scroll ↓
-                </span>
               </div>
             </div>
-
-            {heroSrc ? (
-              <div className="hero__media">
-                <img
-                  className="hero__photo"
-                  src={heroSrc}
-                  alt={assets.hero.alt}
-                  width={1600}
-                  height={2000}
-                  fetchPriority="high"
-                  decoding="async"
-                />
-                <div className="hero__note">
-                  <HandNote note={notes.hero} mark="arrow" point="left" />
-                </div>
-              </div>
-            ) : null}
-
-            {/* Colour-flip layer (M2): identical headline, paper letters,
-                clipped to the photograph so letters flip where they cross it. */}
-            {heroSrc ? (
-              <div className="hero__flip" aria-hidden="true">
-                <div className="hero__flip-copy">
-                  <p className="label hero__edition">{site.editionTag}</p>
-                  <MaskedHeading
-                    as="p"
-                    className="display display--hero hero__title"
-                    when={entered ? 'now' : 'hold'}
-                    lines={heroLines}
-                  />
-                </div>
-              </div>
-            ) : null}
+            <EditionPrint />
           </div>
+          <div className="hero__meta folio"><span className="roll-id">LC / II</span><span className="meta-rule"/><ClockText /><a href="#idea-title">Scroll to explore &darr;</a></div>
         </div>
       </section>
 
       {/* ---------------- 2. The first statement ---------------- */}
-      <section className="section idea" data-theme="paper" aria-labelledby="idea-title">
+      <section className="section idea" data-surface="base" aria-labelledby="idea-title">
         <div className="wrap grid idea__grid">
           <div className="idea__main">
             <p className="label">The idea</p>
             <MaskedHeading
-              as="p"
+              as="h2"
               id="idea-title"
               className="display display--statement idea__statement"
               lines={[
@@ -226,84 +149,13 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* ---------------- 3. What happens at LeaCon ---------------- */}
-      <section className="section spread" data-theme="paper" aria-labelledby="spread-title">
-        <div className="wrap">
-          <div className="spread__head">
-            <p className="label">What happens at LeaCon</p>
-            <h2 className="display display--section" id="spread-title">
-              Four parts, one experience.
-            </h2>
-          </div>
-
-          <article className="spread__lead" aria-labelledby="spread-sessions">
-            <p className="spread__meta tabular">
-              {items[0].index} — {items[0].kind}
-            </p>
-            <MaskedHeading
-              as="h3"
-              id="spread-sessions"
-              className="display display--page spread__title"
-              lines={[items[0].title]}
-            />
-            <p className="spread__line">{items[0].body}</p>
-            <Link className="link" to={`/event#${items[0].id}`}>
-              See the event
-            </Link>
-          </article>
-
-          <div className="spread__grid">
-            <article className="spread__item spread__item--offset">
-              <p className="spread__meta tabular">
-                {items[1].index} — {items[1].kind}
-              </p>
-              <MaskedHeading
-                as="h3"
-                className="display display--section spread__title"
-                lines={[items[1].title]}
-              />
-              <p className="spread__line">{items[1].body}</p>
-              <Link className="link" to={`/event#${items[1].id}`}>
-                See the event
-              </Link>
-            </article>
-
-            <article className="spread__item spread__item--type">
-              <p className="spread__meta tabular">
-                {items[2].index} — {items[2].kind}
-              </p>
-              <p className="spread__big display" aria-hidden="true">
-                oGX
-              </p>
-              <h3 className="sr-only">{items[2].title}</h3>
-              <p className="spread__line">{items[2].body}</p>
-              <Link className="link" to={`/event#${items[2].id}`}>
-                See the event
-              </Link>
-            </article>
-
-            <article className="spread__item spread__item--pair">
-              <p className="spread__meta tabular">
-                {items[3].index} — {items[3].kind}
-              </p>
-              <MaskedHeading
-                as="h3"
-                className="display display--section spread__title"
-                lines={[items[3].title]}
-              />
-              <p className="spread__line">{items[3].body}</p>
-              <Link className="link" to={`/event#${items[3].id}`}>
-                See the event
-              </Link>
-            </article>
-          </div>
-        </div>
-      </section>
+      <KineticPurpose />
+      <ExperienceReel />
 
       {/* ---------------- 4. LeaCon 1.0 — the memory ----------------
           Hidden while there is no genuine photograph in the data file. */}
       {hasArchive ? (
-        <section className="section memory" data-theme="forest" aria-labelledby="memory-title">
+        <section className="section memory" data-surface="feature" aria-labelledby="memory-title">
           <div className="wrap">
             <div className="memory__head">
               <div>
@@ -323,10 +175,7 @@ export function HomePage() {
 
             <div className="memory__strip">
               <HandNote note={notes.archive} mark="arrow" point="right" />
-              <FrameStrip
-                items={leaconOneGallery}
-                title={<p className="label label--paper">The roll</p>}
-              />
+              <MemoryWall />
             </div>
 
             <p className="memory__foot">
@@ -339,8 +188,9 @@ export function HomePage() {
       ) : null}
 
       {/* ---------------- 5. The people behind it ---------------- */}
-      <section className="section people" data-theme="paper" aria-labelledby="people-title">
+      <section id="people" tabIndex={-1} className="section people" data-surface="base" aria-labelledby="people-title">
         <div className="wrap grid people__grid">
+          {assets.collective.src && <img className="people-photo" src={assets.collective.src} alt={assets.collective.alt} loading="lazy" />}
           <div className="people__text">
             <p className="label">The team</p>
             <MaskedHeading
@@ -353,7 +203,7 @@ export function HomePage() {
               LeaCon 2.0 is put together by a team that runs the sessions, the outbound tasks and
               the room itself.
             </p>
-            <p className="pending">{strings.teamPending}</p>
+            {!team.length && <p className="pending">{strings.teamPending}</p>}
             <Link className="link" to="/team">
               Meet the team
             </Link>
@@ -363,7 +213,7 @@ export function HomePage() {
 
       {/* ---------------- 6. Partners — hidden until confirmed ---------------- */}
       {partners.length > 0 ? (
-        <section className="section section--tight partners-section" data-theme="paper">
+        <section className="section section--tight partners-section" data-surface="base">
           <div className="wrap">
             <p className="label">Supported by</p>
             <PartnerList />
@@ -372,7 +222,7 @@ export function HomePage() {
       ) : null}
 
       {/* ---------------- 7. The closing scene ---------------- */}
-      <section className="section closing" data-theme="forest" ref={closingRef}>
+      <section className="section closing" data-surface="feature" ref={closingRef}>
         <div className="wrap">
           <MaskedHeading
             as="h2"

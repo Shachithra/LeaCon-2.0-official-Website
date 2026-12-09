@@ -1,5 +1,4 @@
 import type { TeamMember } from '../data/team'
-import { strings } from '../data/strings'
 
 /**
  * TeamProfile — one person, one frame.
@@ -21,8 +20,7 @@ export function TeamProfile({ member, size = 'std', className }: Props) {
 
   return (
     <article className={`team-profile team-profile--${size}${className ? ` ${className}` : ''}`}>
-      <div className="team-profile__frame">
-        {src ? (
+      {src && <div className="team-profile__frame" tabIndex={member.bio ? 0 : undefined}>
           <img
             className="team-profile__portrait"
             src={src}
@@ -32,20 +30,17 @@ export function TeamProfile({ member, size = 'std', className }: Props) {
             loading="lazy"
             decoding="async"
           />
-        ) : (
-          <div className="plate team-profile__plate">
-            <span className="plate__note">{strings.noPhotograph}</span>
-          </div>
-        )}
+
         <span className="frame__tab" aria-hidden="true">
           Frame
         </span>
         {member.bio ? <p className="team-profile__bio">{member.bio}</p> : null}
-      </div>
+      </div>}
 
       <div className="team-profile__text">
         <h3 className="team-profile__name">{member.name}</h3>
         <p className="team-profile__role">{member.role}</p>
+        {!src && member.bio && <p>{member.bio}</p>}
         {member.social ? (
           <a
             className="link"

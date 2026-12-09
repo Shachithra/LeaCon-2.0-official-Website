@@ -313,7 +313,7 @@
   outline-offset: 3px;
 }
 
-[data-theme="forest"] .strip__track:focus-visible {
+[data-surface="feature"] .strip__track:focus-visible {
   outline-color: var(--paper);
 }
 
@@ -361,7 +361,7 @@
   color: var(--white);
 }
 
-[data-theme="forest"] .strip__btn:hover {
+[data-surface="feature"] .strip__btn:hover {
   background: var(--paper);
   border-color: var(--paper);
   color: var(--forest);
@@ -393,7 +393,7 @@
   background: var(--forest);
 }
 
-[data-theme="forest"] .frame__media {
+[data-surface="feature"] .frame__media {
   border-color: var(--line-on-forest);
 }
 
@@ -444,11 +444,11 @@
   color: var(--grey);
 }
 
-[data-theme="forest"] .frame__caption-line {
+[data-surface="feature"] .frame__caption-line {
   color: var(--on-forest);
 }
 
-[data-theme="forest"] .frame__caption-note {
+[data-surface="feature"] .frame__caption-note {
   color: var(--on-forest-dim);
 }
 

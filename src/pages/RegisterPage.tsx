@@ -39,7 +39,7 @@ export function RegisterPage() {
   return (
     <>
       {/* ---------------- Forest: the one action ---------------- */}
-      <section className="register-open" data-theme="forest" aria-labelledby="register-title">
+      <section className="register-open" data-surface="feature" aria-labelledby="register-title">
         <div className="wrap grid register-open__grid">
           <div className="register-open__main">
             <p className="label">Register Now</p>
@@ -81,7 +81,7 @@ export function RegisterPage() {
       </section>
 
       {/* ---------------- Paper: questions and contact ---------------- */}
-      <section className="section register-questions" data-theme="paper" aria-labelledby="faq-title">
+      <section className="section register-questions" data-surface="base" aria-labelledby="faq-title">
         <div className="wrap grid register-questions__grid">
           <div className="register-questions__intro">
             <p className="label">Questions</p>
@@ -117,7 +117,7 @@ export function RegisterPage() {
       </section>
 
       {/* ---------------- Closing route ---------------- */}
-      <section className="section section--tight register-close" data-theme="paper">
+      <section className="section section--tight register-close" data-surface="base">
         <div className="wrap register-close__inner">
           <p>Everything the event publishes sits on one page.</p>
           <Link className="link link--static" to="/event">

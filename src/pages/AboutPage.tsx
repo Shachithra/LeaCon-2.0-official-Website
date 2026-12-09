@@ -15,23 +15,7 @@ import { notes } from '../data/notes'
  * purpose words (M17 accent blocks) and the journey line carry the page.
  */
 
-const purpose = [
-  {
-    word: 'Learning',
-    tone: 'solid',
-    line: 'Find out how you actually work when the plan changes: what you notice, what you decide, and what you do when the room splits.',
-  },
-  {
-    word: 'Connection',
-    tone: 'outlined',
-    line: 'Spend the event with delegates working through the same problems, from teams you would not otherwise meet.',
-  },
-  {
-    word: 'Leadership',
-    tone: 'forest',
-    line: 'Take something specific back to your own team. The practice does not stop when the event does.',
-  },
-]
+import { purpose } from '../data/purpose'
 
 export function AboutPage() {
   usePageMeta(
@@ -66,7 +50,7 @@ export function AboutPage() {
   return (
     <>
       {/* ---------------- 1. Opening ---------------- */}
-      <section className="section about-open" data-theme="paper" aria-labelledby="about-title">
+      <section className="section about-open" data-surface="base" aria-labelledby="about-title">
         <div className="wrap grid about-open__grid">
           <div className="about-open__head">
             <p className="label">About</p>
@@ -103,7 +87,7 @@ export function AboutPage() {
       </section>
 
       {/* ---------------- 2. The story ---------------- */}
-      <section className="section about-story" data-theme="paper" aria-labelledby="story-title">
+      <section className="section about-story" data-surface="base" aria-labelledby="story-title">
         <div className="wrap grid about-story__grid">
           <article className="about-story__article prose">
             <p className="label">The story</p>
@@ -169,7 +153,7 @@ export function AboutPage() {
       </section>
 
       {/* ---------------- 3. The purpose ---------------- */}
-      <section className="section purpose" data-theme="paper" aria-labelledby="purpose-title">
+      <section className="section purpose" data-surface="base" aria-labelledby="purpose-title">
         <div className="wrap">
           <p className="label">The purpose</p>
           <h2 className="sr-only" id="purpose-title">
@@ -198,7 +182,7 @@ export function AboutPage() {
       </section>
 
       {/* ---------------- 4. The human element ---------------- */}
-      <section className="section human" data-theme="paper" aria-labelledby="human-title">
+      <section className="section human" data-surface="base" aria-labelledby="human-title">
         <div className="wrap grid human__grid">
           <div className="human__text">
             <p className="label">The human element</p>
@@ -218,7 +202,7 @@ export function AboutPage() {
       </section>
 
       {/* ---------------- 5. The journey ---------------- */}
-      <section className="section journey2" data-theme="forest" ref={journeyRef}>
+      <section className="section journey2" data-surface="feature" ref={journeyRef}>
         <div className="wrap">
           <p className="label">The journey</p>
           <MaskedHeading
@@ -257,7 +241,7 @@ export function AboutPage() {
       </section>
 
       {/* ---------------- 6. Closing ---------------- */}
-      <section className="section about-close" data-theme="paper">
+      <section className="section about-close" data-surface="base">
         <div className="wrap">
           <MaskedHeading
             as="h2"

@@ -99,7 +99,7 @@ export function FrameStrip({ items, title }: Props) {
       left: track.scrollLeft,
       moved: false,
     }
-    track.setPointerCapture(event.pointerId)
+
   }
 
   const onPointerMove = (event: ReactPointerEvent<HTMLDivElement>) => {
@@ -107,7 +107,7 @@ export function FrameStrip({ items, title }: Props) {
     const state = drag.current
     if (!track || !state || state.id !== event.pointerId) return
     const delta = event.clientX - state.x
-    if (Math.abs(delta) > 3) state.moved = true
+    if (Math.abs(delta) > 3 && !state.moved) { state.moved = true; track.setPointerCapture(event.pointerId) }
     track.scrollLeft = state.left - delta
   }
 

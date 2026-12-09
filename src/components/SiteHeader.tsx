@@ -1,3 +1,4 @@
+import { ThemeToggle } from './Appearance'
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { navItems, registerItem, site } from '../config/site'
@@ -24,12 +25,12 @@ export function SiteHeader() {
       frame = 0
       const root = document.documentElement
       const probe = 40 /* just under the masthead bar */
-      const sections = Array.from(document.querySelectorAll<HTMLElement>('[data-theme]'))
+      const sections = Array.from(document.querySelectorAll<HTMLElement>('[data-surface]'))
       let theme: 'paper' | 'forest' = 'paper'
       for (const section of sections) {
         const box = section.getBoundingClientRect()
         if (box.top <= probe && box.bottom > probe) {
-          theme = section.dataset.theme === 'forest' ? 'forest' : 'paper'
+          theme = section.dataset.surface === 'feature' ? 'forest' : 'paper'
           break
         }
       }
@@ -60,8 +61,8 @@ export function SiteHeader() {
     <header className="masthead">
       <div className="masthead__inner">
         <Link to="/" className="wordmark" aria-label={`${site.fullName} — home`}>
-          <span className="wordmark__name">{site.wordmark}</span>
-          <span className="wordmark__ed">{site.edition}</span>
+          <span className="brand-mark" aria-hidden="true" />
+
         </Link>
 
         <nav className="nav" aria-label="Primary">
@@ -76,7 +77,7 @@ export function SiteHeader() {
                   <span className="nav__bracket nav__bracket--l" aria-hidden="true">
                     [
                   </span>
-                  <span className="nav__label">{item.label}</span>
+                  <span className="nav__label"><span>{item.label}</span><span aria-hidden="true">{item.label}</span></span>
                   <span className="nav__bracket nav__bracket--r" aria-hidden="true">
                     ]
                   </span>
@@ -87,6 +88,7 @@ export function SiteHeader() {
         </nav>
 
         <div className="masthead__actions">
+          <ThemeToggle />
           <Link to={registerItem.to} className="btn btn--sm masthead__register">
             {registerItem.label}
           </Link>

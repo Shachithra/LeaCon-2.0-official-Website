@@ -86,7 +86,7 @@ export function FaqAccordion({ items, idPrefix = 'faq' }: { items: FaqItem[]; id
                 </span>
               </button>
             </h3>
-            <div className="faq__panel" id={panelId} data-open={expanded} role="region">
+            <div className="faq__panel" id={panelId} data-open={expanded} aria-hidden={!expanded} role="region">
               <div className="faq__panel-inner">
                 <p className="faq__answer">{item.answer}</p>
               </div>

@@ -1,9 +1,6 @@
 # LeaCon 2.0 — official website
 
-A five-route editorial site for LeaCon 2.0, built to the website blueprint
-(v3.1, concept "FRAMES"): a photographic roll of a site rather than a generic
-event landing page. React 19 + Vite + TypeScript, no backend, no database, no
-auth, **no shop**.
+The LeaCon II event site implements the FRAMES / IN MOTION v4.1 design in React, TypeScript, Vite, React Router and GSAP. The home page pairs an edition print with a three-act purpose sequence and a four-chapter programme reel.
 
 ## Commands
 
@@ -76,60 +73,11 @@ photograph arrives.
 - Everything else (hero, feature, moment): the `assets` map in
   `src/config/site.ts`
 
-## Fonts
+## Appearance and motion
 
-Source of truth is `src/styles/tokens.css`.
+Light and dark modes follow the device default until the visitor chooses a preference. The footer and mobile menu also offer System. The display stack uses self-hosted Archivo Variable as the fallback for Lemon Milk. Body copy requests Lato with an Arial fallback, and notes request Zeyada with a system script fallback. The white wordmark is an optimized export of the supplied transparent logo.
 
-- **Raleway** — text, loaded from `@fontsource`.
-- **Lemon Milk** (display) and **AndYou** (handwritten accent) are licensed
-  and are **not** in this repository. The site never claims they are loaded.
-  Drop the `.woff2` files into `public/fonts/`, then uncomment the import in
-  `src/main.tsx` (see `src/styles/licensed-fonts.css`).
-- Until then the display fallback chain is *Archivo Variable* → *Arial Black*
-  (recorded interim fallback, not a silent substitution) and the hand notes
-  fall back to a system cursive.
-- After installing Lemon Milk, re-check the footer wordmark cut
-  (`.site-footer__mark` in `src/styles/chrome.css`): the `clip-path` is tuned to
-  18% of the line box for the fallback's baseline, so that the cut lands just
-  above the baseline and the letters still read **LEACON 2.0**. Verify against
-  `scripts/mark_probe.py` with the real font.
-
-## Design system
-
-No component declares a colour, space, radius or duration of its own.
-
-- **Palette:** exact contract — green `#166534`, forest `#123B2A`, paper
-  `#F6F2E9`. Three surfaces only (paper ~60%, forest ~30%, green ~8%).
-- **Form:** one radius (0), 2px borders, no shadows, no gradients except the
-  text scrim over photographs.
-- **Type:** display scale sized by the longest word; labels at 12px/0.1em.
-- **Motion:** GSAP only (core, ScrollTrigger, Flip). The entry sequence,
-  masked line reveals, frame-open lightbox, contact-sheet reveals, accent
-  blocks, chapter index, page wipe and hand-drawn marks all read from one
-  `enabled` switch.
-
-### Motion rules (blueprint Part 9)
-
-- Nothing important is hover-only; nothing is drag-only.
-- No custom cursor, no "CLICK" button, no audio, no camera imagery — the
-  recurring object is a photographic *frame*.
-- Every animated element's final state lives in the HTML: GSAP animates
-  *from* a hidden state, so pausing motion or killing JS leaves the page
-  complete.
-- Two switches stop everything: the OS `prefers-reduced-motion` setting and
-  the visible **[ Pause motion ]** control in the footer (persisted).
-- The entry sequence runs once per session, can be skipped with Skip /
-  Escape / Enter, and never traps focus.
-
-## Accessibility
-
-Semantic landmarks and heading order, one `h1` per route, visible focus
-(`:focus-visible`), keyboard-operable menu, accordion, lightbox (native
-`<dialog>` with focus return) and frame strip, alt text on photographs,
-decorative SVG hidden from assistive technology, and AA contrast throughout.
-Where the blueprint's literal colour failed contrast — green strokes and the
-active menu bar on forest sit at ~1.75:1 — the build uses paper instead; this
-deviation is documented in `src/styles/chrome.css`.
+The two desktop scroll scenes use native scrolling on sufficiently tall, pointer-equipped screens. The programme also supports touch scrolling, chapter buttons, arrow keys, Home and End. Reduced motion and the persisted pause setting switch to an unpinned layout. The intro is session-scoped and skippable. Routes and hash links work with motion paused.
 
 ## Deployment
 

@@ -5,13 +5,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
+    <script>
+      (() => {
+        let choice
+        try { choice = localStorage.getItem('leacon-theme') } catch {}
+        const mode = choice === 'light' || choice === 'dark' ? choice :
+          (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+        document.documentElement.dataset.theme = mode
+        document.documentElement.style.colorScheme = mode
+      })()
+    </script>
     <title>LeaCon 2.0 — A youth leadership experience.</title>
     <meta
       name="description"
       content="LeaCon 2.0 is a youth leadership experience built around leadership sessions, outbound training, global exchange exploration and delegate recognition."
     />
     <meta name="theme-color" content="#166534" />
-    <meta name="color-scheme" content="light" />
+    <meta name="color-scheme" content="light dark" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="LeaCon 2.0" />
